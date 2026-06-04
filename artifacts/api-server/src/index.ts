@@ -1,5 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { startBot } from "./bot/bot.js";
 
 const rawPort = process.env["PORT"];
 
@@ -23,3 +24,12 @@ app.listen(port, (err) => {
 
   logger.info({ port }, "Server listening");
 });
+
+// Start Discord bot alongside Express
+if (process.env.DISCORD_TOKEN) {
+  startBot().catch((err) => {
+    logger.error({ err }, "Failed to start Discord bot");
+  });
+} else {
+  logger.warn("DISCORD_TOKEN not set — bot will not start");
+}

@@ -451,7 +451,7 @@ const commands: BotCommand[] = [
       const text = ctx.args.join(" ");
       const [title, ...descParts] = text.split("|");
       const description = descParts.join("|").trim();
-      ctx.reply({ embeds: [new EmbedBuilder().setColor(randomColor()).setTitle(title?.trim() || "Embed").setDescription(description || undefined)] });
+      ctx.reply({ embeds: [new EmbedBuilder().setColor(randomColor()).setTitle(title?.trim() || "Embed").setDescription(description || null)] });
     }
   },
   {
@@ -556,13 +556,13 @@ const commands: BotCommand[] = [
     async execute(ctx) {
       const day = parseInt(ctx.args[0] ?? "1");
       const month = parseInt(ctx.args[1] ?? "1");
-      const signs = [
+      const signs: [number, number, string][] = [
         [21, 1, "Vodolija ♒"], [19, 2, "Vodolija ♒"], [20, 3, "Ribe ♓"], [20, 4, "Ovan ♈"],
         [20, 5, "Bik ♉"], [21, 6, "Blizanci ♊"], [22, 7, "Rak ♋"], [22, 8, "Lav ♌"],
         [22, 9, "Djevica ♍"], [22, 10, "Vaga ♎"], [21, 11, "Škorpija ♏"], [21, 12, "Strijelac ♐"],
         [31, 12, "Jarac ♑"],
       ];
-      const sign = signs.find(s => month < s[1]! || (month === s[1] && day <= s[0]!)) ?? signs[signs.length - 1]!;
+      const sign = signs.find(s => month < s[1] || (month === s[1] && day <= s[0])) ?? signs[signs.length - 1]!;
       ctx.reply({ embeds: [new EmbedBuilder().setColor(0x9B59B6).setTitle("Zodijak Znak").setDescription(`Tvoj znak je: **${sign[2]}**`)] });
     }
   },

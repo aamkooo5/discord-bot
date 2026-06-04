@@ -1,30 +1,30 @@
-import type { Client } from "discord.js";
-import { ActivityType } from "discord.js";
+import { Client, ActivityType } from "discord.js";
 
-const activities = [
-  { name: "500+ komandi | !help", type: ActivityType.Playing },
-  { name: "Servere | !info", type: ActivityType.Watching },
-  { name: "Music | !play", type: ActivityType.Listening },
-  { name: "Discord.js v14", type: ActivityType.Playing },
-  { name: "tvoj server", type: ActivityType.Watching },
-];
+export default function readyEvent(client: Client) {
+  client.once("ready", () => {
+    const tag = client.user?.tag ?? "Bot";
+    const guilds = client.guilds.cache.size;
+    const users = client.guilds.cache.reduce((a, g) => a + g.memberCount, 0);
 
-let activityIndex = 0;
+    console.log(`\n✅ Bot spreman! Prijavljen kao: ${tag}`);
+    console.log(`📊 Serveri: ${guilds} | Korisnici: ${users}`);
+    console.log(`⏰ Prijavljen: ${new Date().toLocaleString("bs-BA")}\n`);
 
-export function onReady(client: Client) {
-  console.log(`✅ Bot online kao ${client.user?.tag}`);
-  console.log(`📊 Servera: ${client.guilds.cache.size}`);
-  console.log(`👥 Korisnika: ${client.users.cache.size}`);
+    const statuses = [
+      { name: `${guilds} servera`, type: ActivityType.Watching },
+      { name: `${users} korisnika`, type: ActivityType.Watching },
+      { name: "!help | discord.js v14", type: ActivityType.Playing },
+      { name: "Vaše komande", type: ActivityType.Listening },
+    ];
 
-  const setActivity = () => {
-    const activity = activities[activityIndex % activities.length]!;
-    client.user?.setPresence({
-      status: "online",
-      activities: [{ name: activity.name, type: activity.type }],
-    });
-    activityIndex++;
-  };
+    let i = 0;
+    const update = () => {
+      const s = statuses[i % statuses.length];
+      client.user?.setPresence({ activities: [s], status: "online" });
+      i++;
+    };
 
-  setActivity();
-  setInterval(setActivity, 30000);
+    update();
+    setInterval(update, 30_000);
+  });
 }

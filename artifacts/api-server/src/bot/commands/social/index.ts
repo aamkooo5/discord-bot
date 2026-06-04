@@ -1,4 +1,4 @@
-import { EmbedBuilder } from "discord.js";
+import { EmbedBuilder, type ColorResolvable } from "discord.js";
 import type { BotCommand } from "../../types.js";
 import { Colors } from "../../utils/embed.js";
 import { randomChoice, fetchJson } from "../../utils/helpers.js";
@@ -14,7 +14,7 @@ async function getGif(reaction: string): Promise<string> {
   }
 }
 
-function makeAction(name: string, description: string, emoji: string, action: string, color: number, reaction: string): BotCommand {
+function makeAction(name: string, description: string, emoji: string, action: string, color: ColorResolvable, reaction: string): BotCommand {
   return {
     name,
     description,
