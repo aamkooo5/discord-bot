@@ -1,0 +1,10 @@
+**/node_modules
+**/.git
+**/.env
+**/dist
+**/*.log
+**/*.map
+**/.tsbuildinfo
+artifacts/mockup-sandbox
+.local
+.agents
